@@ -53,17 +53,15 @@ RewriteRule ^ https://example.com/%1 [R=301,L,NE]
 RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
 RewriteRule ^(.*)index\.php$ https://example.com/$1 [R=301,L,NE]
 
-# 5. Redirect trailing slashes if not a folder
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} (.+)/$
-RewriteRule ^ %1 [L,R=301]
-
-# 6. Route everything into public/
+# 5. Route everything into public/, except SSL certificate checks
 RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ public/$1 [L]
 ```
 
-Rules 2 to 4 check `%{THE_REQUEST}`, which is the address the visitor actually typed. That's why the internal rewrite in rule 6 doesn't trigger them again and cause a redirect loop.
+Rules 2 to 4 check `%{THE_REQUEST}`, which is the address the visitor actually typed. That's why the internal rewrite in rule 5 doesn't trigger them again and cause a redirect loop.
+
+Rule 5 leaves `/.well-known/` alone, so your host's automatic SSL renewal can still read its check files from the site root. Trailing slashes are handled by the stock rule in `public/.htaccess`, which checks against the real `public/` folder.
 
 ## 3. Add the same rules to public/.htaccess
 
@@ -71,7 +69,7 @@ Apache reads `public/.htaccess` too, so add rules 1 to 4 right after `RewriteEng
 
 ## 4. Turn off the 404-to-homepage redirect
 
-If missing pages redirect to your homepage, search engines see thousands of "soft 404s". In the admin, find **Redirect all Not Found requests to homepage** and turn it off, so a missing page returns a real 404.
+If missing pages redirect to your homepage, search engines see thousands of "soft 404s". Go to **Settings → General**, turn off **Redirect all Not Found requests to homepage** and save, so a missing page returns a real 404.
 
 ## 5. Test the redirects
 

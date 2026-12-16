@@ -29,7 +29,7 @@ So two things have to happen: the product page has to reach Laravel, and the que
 
 ## 1. Check your queue connection
 
-Open `.env` in your site root and look for `QUEUE_CONNECTION`. You can also see it under **Platform Administration → System Information**.
+Open `.env` in your site root and look for `QUEUE_CONNECTION`. You can also see it in the **Queue Connection** row under **Platform Administration → System Information**.
 
 - `sync`: views are saved right away. The queue isn't the problem, so skip to step 3.
 - `database` or `redis`: views wait in the queue until a worker picks them up. If nothing runs `queue:work`, they wait forever.
@@ -42,7 +42,13 @@ On shared hosting, the simplest fix is to process jobs right away:
 QUEUE_CONNECTION=sync
 ```
 
-Then go to **Platform Administration → Cache Management** and click **Clear all CMS cache**.
+Laravel reads `.env` again only when its config cache is cleared, and **Clear all CMS cache** doesn't clear that one. If you have SSH, run:
+
+```bash
+php artisan optimize:clear
+```
+
+Without SSH, ask your host to run it for you.
 
 If you'd rather keep an asynchronous queue, run a worker and keep it alive with Supervisor:
 

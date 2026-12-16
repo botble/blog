@@ -23,7 +23,9 @@ Botble can cancel these unpaid orders for you after a set time and put the stock
 
 ## 1. Turn on auto-cancel
 
-Go to **Settings → Ecommerce → Pending Orders** and:
+This feature arrived in June 2026 (Shofy 1.4.8, for example). Update to the release after it (Shofy 1.4.9) or later, which stops it from cancelling orders whose payment was already captured.
+
+Go to **Ecommerce → Settings → Pending Orders** and:
 
 - Turn on automatic cancellation of pending orders.
 - Set how many minutes to wait before an unpaid order is cancelled. Give customers enough time to finish a slow payment.

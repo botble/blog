@@ -21,13 +21,15 @@ Some stores want to show their products but take orders by phone, email or in pe
 
 ## 1. Turn off the shopping cart
 
-Go to **Settings → Ecommerce → Shopping** and turn off **Enable shopping cart**. The Add to cart and Buy now buttons, the cart and checkout are removed from your storefront.
+Recent releases have a built-in catalog mode that hides all product prices and the cart in one switch. It arrived in December 2026 (Shofy 1.4.14, for example), so update first and look for it in **Ecommerce → Settings**.
+
+On an older version, go to **Ecommerce → Settings → Shopping** and turn off **Enable shopping cart**. The Add to cart and Buy now buttons, the cart and checkout are removed from your storefront.
 
 Then go to **Platform Administration → Cache Management** and click **Clear all CMS cache**.
 
 ## 2. Decide about prices
 
-If you'd rather not show prices, turn on **Hide product price** on the same page. Many catalog sites keep prices visible and add a contact form or phone number on the product page instead. Both work; it depends on how you sell.
+If you'd rather not show prices and catalog mode hasn't already hidden them, turn on **Hide product price** on the Shopping settings page. Many catalog sites keep prices visible and add a contact form or phone number on the product page instead. Both work; it depends on how you sell.
 
 ## 3. Check related settings
 
@@ -35,8 +37,8 @@ A few other features still talk about buying. Turn off the ones you don't need:
 
 | Feature | Where | What to do |
 |---|---|---|
-| Digital products | Settings → Ecommerce → Digital Products | Turn off if you don't sell downloads |
-| Returns | Settings → Ecommerce → Return | Turn off order returns |
+| Digital products | Ecommerce → Settings → Digital Products | Turn off **Is it enabled to support digital products** if you don't sell downloads |
+| Returns | Ecommerce → Settings → Return Settings | Turn off **Enable order returns** |
 | Marketplace | Marketplace settings | Hide vendor order and payout features (see step 4) |
 
 ## 4. Clean up the customer and vendor dashboards
